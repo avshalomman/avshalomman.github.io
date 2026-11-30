@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smuggling Secrets Through Lossless Speculative Decoding — Avshalom Manevich</title>
+<meta name="description" content="Recovering a hidden 32-bit payload through lossless speculative decoding via a training-free rank-1 DSpark weight edit, plus coupled Gumbel-max verification.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  :root {
+    --bg: #fdfdfc;
+    --text: #1a1a1a;
+    --muted: #666;
+    --accent: #0f4c81;
+    --rule: #e5e5e2;
+    --code-bg: #f3f3ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --text: #e8e8e6;
+      --muted: #9a9a97;
+      --accent: #7fb3e0;
+      --rule: #2a2a2a;
+      --code-bg: #1e1e1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+  nav.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.92rem;
+  }
+  nav.topbar .right {
+    display: flex;
+    gap: 1rem;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  article h1 {
+    font-family: Georgia, "Times New Roman", ui-serif, serif;
+    font-size: 1.95rem;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 1.4rem;
+  }
+  article h2 {
+    font-family: Georgia, "Times New Roman", ui-serif, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.4rem;
+    margin: 2.5rem 0 1rem;
+  }
+  article h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 1.8rem 0 0.6rem;
+  }
+  article p { margin: 0 0 1.05rem; }
+  article ul, article ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.5rem;
+  }
+  article li { margin-bottom: 0.45rem; }
+  article hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2.2rem 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.87em;
+    background: var(--code-bg);
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+  }
+  article pre {
+    background: var(--code-bg);
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0 0 1.2rem;
+  }
+  article pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.85em;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.25rem 0 1.5rem;
+  }
+  article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+  article th, article td {
+    padding: 0.48rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+  article th {
+    font-weight: 600;
+    border-bottom: 2px solid var(--rule);
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+  }
+  .loading { color: var(--muted); }
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="topbar">
+    <a href="../">&larr; Avshalom Manevich</a>
+    <span class="right">
+      <a href="writeup.md">Raw Markdown</a>
+      <a href="https://github.com/avshalomman/avshalomman.github.io/tree/master/specdec-stego">Code Samples</a>
+    </span>
+  </nav>
+
+  <article id="content">
+    <p class="loading">Loading writeup&hellip; (<a href="writeup.md">open writeup.md directly</a>)</p>
+  </article>
+
+  <footer>&copy; Avshalom Manevich</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(async function () {
+  const container = document.getElementById("content");
+  try {
+    const res = await fetch("writeup.md");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    let md = await res.text();
+
+    // Protect code blocks and inline code before extracting math.
+    const codeSlots = [];
+    md = md.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => {
+      const idx = codeSlots.length;
+      codeSlots.push(m);
+      return `@@CODE_SLOT_${idx}@@`;
+    });
+
+    // Extract display math ($$...$$) and inline math ($...$) so marked does not mangle LaTeX.
+    const mathSlots = [];
+    md = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+      const idx = mathSlots.length;
+      mathSlots.push({ display: true, expr: expr.trim() });
+      return `@@MATH_SLOT_${idx}@@`;
+    });
+    md = md.replace(/\$([^\n$]+?)\$/g, (_, expr) => {
+      const idx = mathSlots.length;
+      mathSlots.push({ display: false, expr: expr.trim() });
+      return `@@MATH_SLOT_${idx}@@`;
+    });
+
+    // Restore code before markdown rendering.
+    md = md.replace(/@@CODE_SLOT_(\d+)@@/g, (_, i) => codeSlots[Number(i)]);
+
+    marked.setOptions({ gfm: true, breaks: false });
+    let html = marked.parse(md);
+
+    // Render KaTeX back into math placeholders.
+    html = html.replace(/@@MATH_SLOT_(\d+)@@/g, (_, i) => {
+      const item = mathSlots[Number(i)];
+      return katex.renderToString(item.expr, {
+        displayMode: item.display,
+        throwOnError: false,
+      });
+    });
+
+    container.innerHTML = html;
+
+    // Wrap tables for horizontal scrolling on narrow screens.
+    container.querySelectorAll("table").forEach((table) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  } catch (err) {
+    container.innerHTML =
+      '<p>Could not fetch <code>writeup.md</code> directly (this happens when opening via <code>file://</code>). ' +
+      '<a href="writeup.md">Open writeup.md</a> or view via a local HTTP server / GitHub Pages.</p>';
+  }
+})();
+</script>
+</body>
+</html>
