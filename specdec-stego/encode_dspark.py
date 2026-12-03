@@ -3,7 +3,7 @@
 
 Repurposes only the weakest singular direction (rank 256 of 256) of the
 DSpark Markov head (W2 @ W1^T) to embed a covert ASCII payload while preserving
->99.99% of the original Markov energy and leaving `confidence_head` intact.
+>99.99% of the original Markov energy and leaving `confidence_head` nearly unchanged.
 
 Usage:
     python encode_dspark.py \
