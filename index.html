@@ -4,23 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avshalom Manevich — Research Engineer</title>
-<meta name="description" content="Avshalom Manevich is a research engineer specialized in inference — large-scale serving and optimization of multimodal language models.">
+<meta name="description" content="Avshalom Manevich works on inference and serving for large multimodal models.">
 <style>
   :root {
-    --bg: #fdfdfc;
-    --text: #1a1a1a;
-    --muted: #666;
-    --accent: #0f4c81;
-    --rule: #e5e5e2;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121212;
-      --text: #e8e8e6;
-      --muted: #9a9a97;
-      --accent: #7fb3e0;
-      --rule: #2a2a2a;
-    }
+    --bg: #f6e6e8;
+    --text: #23191c;
+    --muted: #6e5860;
+    --accent: #23191c;
+    --link-mark: rgba(206, 222, 118, 0.52);
+    --link-mark-hover: rgba(206, 222, 118, 0.8);
+    --link-pad: 0.08em;
+    --rule: rgba(110, 74, 86, 0.2);
+    --hover-bg: rgba(164, 92, 112, 0.09);
+    --grain: 0.04;
   }
   * { box-sizing: border-box; }
   body {
@@ -29,11 +25,79 @@
     color: var(--text);
     font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .film-gradient {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 175vmax;
+    height: 175vmax;
+    pointer-events: none;
+    z-index: -2;
+    transform: translate(-50%, -50%) rotate(var(--grad-rot, 0deg));
+    will-change: transform;
+  }
+  .film-layer {
+    position: absolute;
+    inset: 0;
+    will-change: opacity;
+  }
+  /* Phase 1: Sunlit cream <-> dusty vintage rose */
+  .film-layer-0 {
+    opacity: 1;
+    background:
+      radial-gradient(circle at 28% 28%, rgba(255, 248, 232, 0.72) 0%, transparent 46%),
+      radial-gradient(circle at 72% 70%, rgba(222, 122, 148, 0.52) 0%, transparent 48%),
+      linear-gradient(135deg, #fdf7f0 22%, #f4d2d9 52%, #dfa3b3 80%);
+  }
+  /* Phase 2: Sun-bleached ivory <-> warm coral-apricot pink */
+  .film-layer-1 {
+    opacity: 0;
+    background:
+      radial-gradient(circle at 28% 28%, rgba(255, 250, 236, 0.72) 0%, transparent 46%),
+      radial-gradient(circle at 72% 70%, rgba(228, 134, 108, 0.48) 0%, transparent 48%),
+      linear-gradient(135deg, #fef8f1 22%, #f5d3c4 52%, #e0a38e 80%);
+  }
+  /* Phase 3: Pale pearl blush <-> dusty orchid-rose */
+  .film-layer-2 {
+    opacity: 0;
+    background:
+      radial-gradient(circle at 28% 28%, rgba(255, 248, 244, 0.72) 0%, transparent 46%),
+      radial-gradient(circle at 72% 70%, rgba(198, 126, 196, 0.48) 0%, transparent 48%),
+      linear-gradient(135deg, #fbf6fa 22%, #ebd0ea 52%, #cfa1d1 80%);
+  }
+  /* Phase 4: Warm cream <-> antique rose & apricot */
+  .film-layer-3 {
+    opacity: 0;
+    background:
+      radial-gradient(circle at 28% 28%, rgba(246, 198, 148, 0.46) 0%, transparent 46%),
+      radial-gradient(circle at 72% 70%, rgba(214, 118, 138, 0.52) 0%, transparent 48%),
+      linear-gradient(135deg, #fdf6f0 22%, #f0cbd0 52%, #d89aa8 80%);
+  }
+  .film-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .film-text {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
   }
   main {
     max-width: 42rem;
     margin: 0 auto;
     padding: 4.5rem 1.5rem 5rem;
+    position: relative;
   }
   h1 {
     font-family: Georgia, "Times New Roman", ui-serif, serif;
@@ -54,8 +118,18 @@
     margin-bottom: 3rem;
     font-size: 0.95rem;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    background: linear-gradient(transparent 14%, var(--link-mark) 14%, var(--link-mark) 90%, transparent 90%);
+    padding: 0 var(--link-pad);
+    border-radius: 2px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  a:hover {
+    text-decoration: underline;
+    background: linear-gradient(transparent 14%, var(--link-mark-hover) 14%, var(--link-mark-hover) 90%, transparent 90%);
+  }
   h2 {
     font-family: Georgia, "Times New Roman", ui-serif, serif;
     font-size: 1.05rem;
@@ -76,7 +150,7 @@
     border-radius: 6px;
     transition: background 0.15s ease;
   }
-  ul.pubs li:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  ul.pubs li:hover { background: var(--hover-bg); }
   .pub-title { font-weight: 600; }
   .pub-meta { color: var(--muted); font-size: 0.92rem; display: block; }
   ul.roles { list-style: none; padding: 0; margin: 0; }
@@ -85,6 +159,7 @@
   ul.roles.compact li { margin-bottom: 0.5rem; }
   ul.roles.compact .role-desc { font-size: 0.88rem; }
   .role-org { font-weight: 600; }
+  .role-org.defunct { color: var(--muted); }
   .role-desc { color: var(--muted); font-size: 0.95rem; display: block; }
   footer {
     margin-top: 4rem;
@@ -96,6 +171,15 @@
 </style>
 </head>
 <body>
+<div class="film-gradient" id="film-gradient" aria-hidden="true">
+  <div class="film-layer film-layer-0"></div>
+  <div class="film-layer film-layer-1" id="film-layer-1"></div>
+  <div class="film-layer film-layer-2" id="film-layer-2"></div>
+  <div class="film-layer film-layer-3" id="film-layer-3"></div>
+</div>
+<div class="film-grain" aria-hidden="true"></div>
+<canvas class="film-text" id="film-text" aria-hidden="true"></canvas>
+
 <main>
   <h1>Avshalom Manevich</h1>
   <p class="tagline">Research Engineer · Paris</p>
@@ -110,35 +194,38 @@
 
   <h2>About</h2>
   <p>
-    I work at the intersection of research and production, making large multimodal
-    models fast, efficient, and reliable to serve. I'm currently the inference team lead
-    at <a href="https://hcompany.ai">H Company</a>, where I build the serving stack
-    behind the Holo vision-language models and the Surfer computer-use agents.
+    I lead the inference team at <a href="https://hcompany.ai">H Company</a>. We build
+    the serving stack behind the <a href="https://arxiv.org/abs/2506.02865">Holo</a>
+    vision-language models and <a href="https://arxiv.org/abs/2510.19949">Surfer</a>
+    computer-use agents, and work to make them fast and cheap to run.
   </p>
   <p>
-    Before that, I worked on production LLM inference and the Jamba family of hybrid
-    Transformer–Mamba models at AI21 Labs, and did research at Amazon's Alexa Shopping
-    group and the Bosch Center for AI. My research at Bar-Ilan University's NLP lab
-    focused on decoding-time methods for reducing hallucinations in vision-language
-    models. Underneath it all is a decade of distributed-systems and data engineering.
+    Before that, I worked on LLM inference and serving and the <a href="https://openreview.net/forum?id=JFPaD7lpBD">Jamba</a>
+    models at <a href="https://www.ai21.com">AI21 Labs</a>. Earlier, I did research at
+    <a href="https://www.amazon.science">Amazon</a>'s Alexa Shopping group and the
+    <a href="https://www.bosch.com/research/">Bosch Center for AI</a>, and worked on
+    reducing hallucinations in vision-language models at
+    <a href="https://biu-nlp.github.io/">Bar-Ilan University's NLP lab</a>. From 2012
+    to 2020, I was a software engineer, first on low-level storage systems and later on
+    big-data platforms back when they were trendy.
   </p>
 
   <h2>Experience</h2>
   <ul class="roles">
     <li>
-      <span class="role-org">H Company</span> — Core Team Member, Inference Team Lead · May 2025 – present · Paris
-      <span class="role-desc">Multimodal LLM inference, reinforcement-learning post-training, and agentic serving for computer-use agents.</span>
+      <a class="role-org" href="https://hcompany.ai">H Company</a> — Core Team Member, Inference Team Lead · May 2025 – present · Paris
+      <span class="role-desc">Inference, RL post-training, and serving for computer-use agents.</span>
     </li>
     <li>
-      <span class="role-org">AI21 Labs</span> — Deep Learning Engineer · Dec 2023 – Jun 2025
-      <span class="role-desc">Core serving team: efficient, robust, fast LLM inference in production, combining algorithmic research with systems engineering. Contributor to the Jamba model family.</span>
+      <a class="role-org" href="https://www.ai21.com">AI21 Labs</a> — Deep Learning Engineer · Dec 2023 – Jun 2025
+      <span class="role-desc">Core serving team: running LLMs fast in production. Contributed to the <a href="https://openreview.net/forum?id=JFPaD7lpBD">Jamba</a> models.</span>
     </li>
     <li>
-      <span class="role-org">Amazon</span> — Applied Scientist Intern · Sep 2022 – Feb 2023
-      <span class="role-desc">NLP research at the Alexa Shopping group; published at EMNLP 2023.</span>
+      <a class="role-org" href="https://www.amazon.science">Amazon</a> — Applied Scientist Intern · Sep 2022 – Feb 2023
+      <span class="role-desc">NLP research at the Alexa Shopping group; published at <a href="https://aclanthology.org/2023.findings-emnlp.1/">EMNLP 2023</a>.</span>
     </li>
     <li>
-      <span class="role-org">Bosch Center for AI</span> — AI Research Intern · Mar 2021 – Jul 2021
+      <a class="role-org" href="https://www.bosch.com/research/">Bosch Center for AI</a> — AI Research Intern · Mar 2021 – Jul 2021
       <span class="role-desc">Deep reinforcement learning for robotics.</span>
     </li>
   </ul>
@@ -146,30 +233,30 @@
   <h2>Earlier Software Engineering</h2>
   <ul class="roles compact">
     <li>
-      <span class="role-org">CommonGround-AI</span> — Software Engineer · 2021 – 2023
-      <span class="role-desc">Large-scale data ingestion and processing infrastructure.</span>
+      <span class="role-org defunct">CommonGround-AI</span> — Software Engineer · 2021 – 2023
+      <span class="role-desc">Data ingestion and processing systems.</span>
     </li>
     <li>
-      <span class="role-org">Dynamic Yield</span> — Big Data Engineer → Team Lead → Architect · 2015 – 2020
-      <span class="role-desc">High-throughput realtime data systems (Spark, Kafka, Flink); led a team of engineers.</span>
+      <a class="role-org" href="https://www.dynamicyield.com">Dynamic Yield</a> — Big Data Engineer → Team Lead → Architect · 2015 – 2020
+      <span class="role-desc">Realtime data systems (Spark, Kafka, Flink); led an engineering team.</span>
     </li>
     <li>
-      <span class="role-org">Dell EMC</span> — Software Engineer · 2012 – 2015
-      <span class="role-desc">Data-replication product in C and C++, kernel and user space.</span>
+      <a class="role-org" href="https://www.dell.com">Dell EMC</a> — Software Engineer · 2012 – 2015
+      <span class="role-desc">Data replication in C and C++, kernel and user space.</span>
     </li>
   </ul>
 
   <h2>Education</h2>
   <ul class="roles">
     <li>
-      <span class="role-org">Bar-Ilan University</span> — MSc, Computer Science · 2020 – 2025
-      <span class="role-desc">Cum laude. NLP research with the BIU NLP lab on decoding-time hallucination mitigation in vision-language models.</span>
+      <a class="role-org" href="https://www.biu.ac.il/en">Bar-Ilan University</a> — MSc, Computer Science · 2020 – 2025
+      <span class="role-desc">Cum laude. Researched how to reduce hallucinations in vision-language models during decoding at the <a href="https://biu-nlp.github.io/">BIU NLP lab</a>.</span>
     </li>
     <li>
-      <span class="role-org">Nebius Academy (Y-DATA)</span> — Data Science &amp; Machine Learning · 2019 – 2020
+      <a class="role-org" href="https://academy.nebius.com">Nebius Academy (Y-DATA)</a> — Data Science &amp; Machine Learning · 2019 – 2020
     </li>
     <li>
-      <span class="role-org">Ben-Gurion University of the Negev</span> — BSc, Computer Science, minor in Linguistics · 2010 – 2014
+      <a class="role-org" href="https://www.bgu.ac.il/en/">Ben-Gurion University of the Negev</a> — BSc, Computer Science, minor in Linguistics · 2010 – 2014
       <span class="role-desc">Cum laude.</span>
     </li>
   </ul>
@@ -177,8 +264,12 @@
   <h2>Selected Publications &amp; Writing</h2>
   <ul class="pubs">
     <li>
+      <a class="pub-title" href="https://arxiv.org/abs/2612.01720">PéPITE: Position-Preserving Image Token Exclusion for Efficient GUI Grounding</a>
+      <span class="pub-meta">with Emrick Sinitambirivoutin · 1st SLM-Agents 2026 (NeurIPS)</span>
+    </li>
+    <li>
       <a class="pub-title" href="specdec-stego/">Smuggling Secrets Through Lossless Speculative Decoding</a>
-      <span class="pub-meta">2026 — seed-conditioned covert channel in speculative decoding via a training-free rank-1 DSpark edit, with sample code and coupled Gumbel-max defense</span>
+      <span class="pub-meta">2026 — hiding a secret message inside lossless speculative decoding with a single rank-1 weight edit</span>
     </li>
     <li>
       <a class="pub-title" href="https://www.hcompany.ai/booting-fast-and-slow">Booting Fast and Slow: or How We Learned to Stop Worrying and Love the Cold Start</a>
@@ -198,7 +289,7 @@
     </li>
     <li>
       <a class="pub-title" href="https://aclanthology.org/2025.magmar-1.6/">Making LVLMs Look Twice: Contrastive Decoding with Contrast Images</a>
-      <span class="pub-meta">with Reut Tsarfaty · MAGMaR 2025</span>
+      <span class="pub-meta">with Reut Tsarfaty · MAGMaR 2025 (ACL)</span>
     </li>
     <li>
       <a class="pub-title" href="https://arxiv.org/abs/2408.12570">Jamba-1.5: Hybrid Transformer-Mamba Models at Scale</a>
@@ -206,7 +297,7 @@
     </li>
     <li>
       <a class="pub-title" href="https://aclanthology.org/2024.findings-acl.359/">Mitigating Hallucinations in Large Vision-Language Models via Language-Contrastive Decoding</a>
-      <span class="pub-meta">with Reut Tsarfaty · Findings of ACL 2024</span>
+      <span class="pub-meta">with Reut Tsarfaty · Findings of ACL 2024, ALVR 2024</span>
     </li>
     <li>
       <a class="pub-title" href="https://aclanthology.org/2023.findings-emnlp.1/">Multi-Document Summarization Evaluation in the Presence of Damaging Content</a>
@@ -224,5 +315,203 @@
 
   <footer>© Avshalom Manevich</footer>
 </main>
+
+<script>
+  (function () {
+    const grad = document.getElementById("film-gradient");
+    if (!grad || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const layers = [
+      document.getElementById("film-layer-1"),
+      document.getElementById("film-layer-2"),
+      document.getElementById("film-layer-3")
+    ];
+    const segments = layers.length;
+
+    let current = 0;
+    let target = 0;
+    let rafId = null;
+
+    function smoothstep(t) {
+      const c = Math.min(1, Math.max(0, t));
+      return c * c * (3 - 2 * c);
+    }
+
+    function apply(progress) {
+      grad.style.setProperty("--grad-rot", (progress * 180).toFixed(2) + "deg");
+      const scaled = progress * segments;
+      for (let i = 0; i < segments; i++) {
+        layers[i].style.opacity = smoothstep(scaled - i).toFixed(3);
+      }
+    }
+
+    function computeTarget() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      target = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    }
+
+    function tick() {
+      current += (target - current) * 0.12;
+      if (Math.abs(target - current) > 0.0005) {
+        apply(current);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        current = target;
+        apply(current);
+        rafId = null;
+      }
+    }
+
+    function onScroll() {
+      computeTarget();
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    computeTarget();
+    current = target;
+    apply(current);
+  })();
+
+  // Ambient diffusion-style dissolving character grid in the background
+  (function () {
+    const canvas = document.getElementById("film-text");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const GLYPH = "\u05D0"; // א
+    const FONT_SIZE = 20;
+    const CELL_W = 20;
+    const CELL_H = 29;
+    const FONT_FAMILY = 'Georgia, "Times New Roman", ui-serif, serif';
+
+    let cols = 0;
+    let rows = 0;
+    let dpr = 1;
+    let viewW = 0;
+    let viewH = 0;
+    let cellNoise = [];
+
+    function hash2(x, y) {
+      let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+      n = (n ^ (n >>> 13)) * 1274126177;
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+    }
+
+    // Smooth 2D value noise for organic drifting blobs
+    function valueNoise(x, y) {
+      const xi = Math.floor(x);
+      const yi = Math.floor(y);
+      const xf = x - xi;
+      const yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf);
+      const v = yf * yf * (3 - 2 * yf);
+      const a = hash2(xi, yi);
+      const b = hash2(xi + 1, yi);
+      const c = hash2(xi, yi + 1);
+      const d = hash2(xi + 1, yi + 1);
+      return (a + (b - a) * u) + ((c + (d - c) * u) - (a + (b - a) * u)) * v;
+    }
+
+    function fbm(x, y) {
+      return (
+        valueNoise(x, y) * 0.62 +
+        valueNoise(x * 2.03 + 17.3, y * 2.03 - 9.1) * 0.28 +
+        valueNoise(x * 4.1 - 5.7, y * 4.1 + 13.4) * 0.10
+      );
+    }
+
+    function initGrid() {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.ceil(viewW * dpr);
+      canvas.height = Math.ceil(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      cols = Math.ceil(viewW / CELL_W) + 1;
+      rows = Math.ceil(viewH / CELL_H) + 1;
+      cellNoise = new Float32Array(rows * cols);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          cellNoise[r * cols + c] = hash2(c * 13 + 7, r * 29 + 3);
+        }
+      }
+    }
+
+    let scrollOffset = 0;
+    window.addEventListener("scroll", () => {
+      scrollOffset = window.scrollY * 0.00055;
+    }, { passive: true });
+
+    let lastFrame = 0;
+
+    function render(now) {
+      if (!reducedMotion) {
+        requestAnimationFrame(render);
+      }
+      if (document.hidden) return;
+      if (!reducedMotion && now - lastFrame < 42) return; // calm ~24fps
+      lastFrame = now;
+
+      const t = (now * 0.00014) + scrollOffset;
+      const textRGB = "92, 54, 66";
+
+      // Soft horizontal attenuation over the centered 42rem reading column
+      const mainHalf = Math.min(viewW * 0.44, 355);
+      const centerX = viewW * 0.5;
+
+      function fieldAt(c, r) {
+        const nx = (c * CELL_W) / Math.max(360, viewW) * 2.1;
+        const ny = (r * CELL_H) / Math.max(360, viewH) * 2.1;
+        return fbm(nx + Math.cos(t * 0.9) * 0.95, ny + Math.sin(t * 0.7) * 0.95 + t * 0.42);
+      }
+
+      ctx.clearRect(0, 0, viewW, viewH);
+      ctx.font = FONT_SIZE + "px " + FONT_FAMILY;
+      ctx.textBaseline = "top";
+
+      const maxEdgeAlpha = 0.22;
+      const minCenterFactor = viewW > 860 ? 0.18 : 0.3;
+
+      for (let r = 0; r < rows; r++) {
+        const y = r * CELL_H;
+        for (let c = 0; c < cols; c++) {
+          const x = c * CELL_W;
+          const idx = r * cols + c;
+          const n = fieldAt(c, r);
+          const jitter = cellNoise[idx];
+
+          // Organic void carving + sparse irregular dropout at edges
+          const threshold = 0.50 + jitter * 0.22;
+          if (n < threshold) continue;
+
+          const edgeStrength = Math.min(1, (n - threshold) / 0.18);
+
+          // Gently quieten behind the center reading column so body text stays crisp
+          const distFromCenter = Math.abs((x + CELL_W * 0.5) - centerX);
+          const marginBlend = Math.min(1, Math.max(0, (distFromCenter - (mainHalf - 40)) / 130));
+          const colFactor = minCenterFactor + (1 - minCenterFactor) * marginBlend;
+
+          // Stepped opacity levels matching diffusion fade
+          const step = edgeStrength > 0.72 ? 1.0 : edgeStrength > 0.42 ? 0.6 : 0.28;
+          const alpha = maxEdgeAlpha * step * colFactor;
+          if (alpha < 0.015) continue;
+
+          ctx.fillStyle = "rgba(" + textRGB + "," + alpha.toFixed(3) + ")";
+          ctx.fillText(GLYPH, x, y + 1);
+        }
+      }
+    }
+
+    initGrid();
+    window.addEventListener("resize", initGrid, { passive: true });
+    requestAnimationFrame(render);
+  })();
+</script>
 </body>
 </html>
