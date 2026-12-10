@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avshalom Manevich — Research Engineer</title>
 <meta name="description" content="Avshalom Manevich works on inference and serving for large multimodal models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f6e6e8;
@@ -23,7 +26,8 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 400 17.5px/1.66 "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     position: relative;
@@ -100,23 +104,24 @@
     position: relative;
   }
   h1 {
-    font-family: Georgia, "Times New Roman", ui-serif, serif;
-    font-size: 2rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin: 0 0 0.2rem;
   }
   .tagline {
     color: var(--muted);
-    margin: 0 0 1.5rem;
-    font-size: 1.05rem;
+    font-style: italic;
+    margin: 0 0 1.35rem;
+    font-size: 1rem;
   }
   nav.links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.1rem;
+    gap: 0.4rem 1.2rem;
     margin-bottom: 3rem;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
   }
   a {
     color: var(--accent);
@@ -131,42 +136,40 @@
     background: linear-gradient(transparent 14%, var(--link-mark-hover) 14%, var(--link-mark-hover) 90%, transparent 90%);
   }
   h2 {
-    font-family: Georgia, "Times New Roman", ui-serif, serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.5rem;
-    margin: 3rem 0 1.25rem;
+    margin: 2.85rem 0 1.2rem;
   }
   p { margin: 0 0 1rem; }
   ul.pubs { list-style: none; padding: 0; margin: 0; }
   ul.pubs li {
-    margin-bottom: 0.35rem;
-    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.4rem;
+    padding: 0.45rem 0.75rem;
     margin-left: -0.75rem;
     margin-right: -0.75rem;
     border-radius: 6px;
     transition: background 0.15s ease;
   }
   ul.pubs li:hover { background: var(--hover-bg); }
-  .pub-title { font-weight: 600; }
-  .pub-meta { color: var(--muted); font-size: 0.92rem; display: block; }
+  .pub-title { font-weight: 500; }
+  .pub-meta { color: var(--muted); font-size: 0.94rem; display: block; margin-top: 0.12rem; }
   ul.roles { list-style: none; padding: 0; margin: 0; }
-  ul.roles li { margin-bottom: 0.9rem; }
-  ul.roles.compact { font-size: 0.92rem; }
-  ul.roles.compact li { margin-bottom: 0.5rem; }
-  ul.roles.compact .role-desc { font-size: 0.88rem; }
-  .role-org { font-weight: 600; }
+  ul.roles li { margin-bottom: 1rem; }
+  ul.roles.compact li { margin-bottom: 0.65rem; }
+  .role-org { font-weight: 500; }
   .role-org.defunct { color: var(--muted); }
-  .role-desc { color: var(--muted); font-size: 0.95rem; display: block; }
+  .role-desc { color: var(--muted); font-size: 0.94rem; display: block; margin-top: 0.12rem; }
   footer {
     margin-top: 4rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--rule);
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
   }
 </style>
 </head>
@@ -387,7 +390,7 @@
     const FONT_SIZE = 20;
     const CELL_W = 20;
     const CELL_H = 29;
-    const FONT_FAMILY = 'Georgia, "Times New Roman", ui-serif, serif';
+    const FONT_FAMILY = '"Frank Ruhl Libre", Georgia, "Times New Roman", ui-serif, serif';
 
     let cols = 0;
     let rows = 0;
