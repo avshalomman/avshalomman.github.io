@@ -7,7 +7,7 @@
 <meta name="description" content="Avshalom Manevich works on inference and serving for large multimodal models.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f6e6e8;
@@ -88,14 +88,6 @@
     z-index: -1;
     opacity: var(--grain);
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .film-text {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -1;
   }
   main {
     max-width: 42rem;
@@ -181,7 +173,6 @@
   <div class="film-layer film-layer-3" id="film-layer-3"></div>
 </div>
 <div class="film-grain" aria-hidden="true"></div>
-<canvas class="film-text" id="film-text" aria-hidden="true"></canvas>
 
 <main>
   <h1>Avshalom Manevich</h1>
@@ -375,145 +366,6 @@
     computeTarget();
     current = target;
     apply(current);
-  })();
-
-  // Ambient diffusion-style dissolving character grid in the background
-  (function () {
-    const canvas = document.getElementById("film-text");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const GLYPH = "\u05D0"; // א
-    const FONT_SIZE = 20;
-    const CELL_W = 20;
-    const CELL_H = 29;
-    const FONT_FAMILY = '"Frank Ruhl Libre", Georgia, "Times New Roman", ui-serif, serif';
-
-    let cols = 0;
-    let rows = 0;
-    let dpr = 1;
-    let viewW = 0;
-    let viewH = 0;
-    let cellNoise = [];
-
-    function hash2(x, y) {
-      let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
-      n = (n ^ (n >>> 13)) * 1274126177;
-      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-    }
-
-    // Smooth 2D value noise for organic drifting blobs
-    function valueNoise(x, y) {
-      const xi = Math.floor(x);
-      const yi = Math.floor(y);
-      const xf = x - xi;
-      const yf = y - yi;
-      const u = xf * xf * (3 - 2 * xf);
-      const v = yf * yf * (3 - 2 * yf);
-      const a = hash2(xi, yi);
-      const b = hash2(xi + 1, yi);
-      const c = hash2(xi, yi + 1);
-      const d = hash2(xi + 1, yi + 1);
-      return (a + (b - a) * u) + ((c + (d - c) * u) - (a + (b - a) * u)) * v;
-    }
-
-    function fbm(x, y) {
-      return (
-        valueNoise(x, y) * 0.62 +
-        valueNoise(x * 2.03 + 17.3, y * 2.03 - 9.1) * 0.28 +
-        valueNoise(x * 4.1 - 5.7, y * 4.1 + 13.4) * 0.10
-      );
-    }
-
-    function initGrid() {
-      viewW = window.innerWidth;
-      viewH = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.ceil(viewW * dpr);
-      canvas.height = Math.ceil(viewH * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      cols = Math.ceil(viewW / CELL_W) + 1;
-      rows = Math.ceil(viewH / CELL_H) + 1;
-      cellNoise = new Float32Array(rows * cols);
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          cellNoise[r * cols + c] = hash2(c * 13 + 7, r * 29 + 3);
-        }
-      }
-    }
-
-    let scrollOffset = 0;
-    window.addEventListener("scroll", () => {
-      scrollOffset = window.scrollY * 0.00055;
-    }, { passive: true });
-
-    let lastFrame = 0;
-
-    function render(now) {
-      if (!reducedMotion) {
-        requestAnimationFrame(render);
-      }
-      if (document.hidden) return;
-      if (!reducedMotion && now - lastFrame < 42) return; // calm ~24fps
-      lastFrame = now;
-
-      const t = (now * 0.00014) + scrollOffset;
-      const textRGB = "92, 54, 66";
-
-      // Soft horizontal attenuation over the centered 42rem reading column
-      const mainHalf = Math.min(viewW * 0.44, 355);
-      const centerX = viewW * 0.5;
-
-      function fieldAt(c, r) {
-        const nx = (c * CELL_W) / Math.max(360, viewW) * 2.1;
-        const ny = (r * CELL_H) / Math.max(360, viewH) * 2.1;
-        return fbm(nx + Math.cos(t * 0.9) * 0.95, ny + Math.sin(t * 0.7) * 0.95 + t * 0.42);
-      }
-
-      ctx.clearRect(0, 0, viewW, viewH);
-      ctx.font = FONT_SIZE + "px " + FONT_FAMILY;
-      ctx.textBaseline = "top";
-
-      const maxEdgeAlpha = 0.22;
-      const minCenterFactor = viewW > 860 ? 0.18 : 0.3;
-
-      for (let r = 0; r < rows; r++) {
-        const y = r * CELL_H;
-        for (let c = 0; c < cols; c++) {
-          const x = c * CELL_W;
-          const idx = r * cols + c;
-          const n = fieldAt(c, r);
-          const jitter = cellNoise[idx];
-
-          // Organic void carving + sparse irregular dropout at edges
-          const threshold = 0.50 + jitter * 0.22;
-          if (n < threshold) continue;
-
-          const edgeStrength = Math.min(1, (n - threshold) / 0.18);
-
-          // Gently quieten behind the center reading column so body text stays crisp
-          const distFromCenter = Math.abs((x + CELL_W * 0.5) - centerX);
-          const marginBlend = Math.min(1, Math.max(0, (distFromCenter - (mainHalf - 40)) / 130));
-          const colFactor = minCenterFactor + (1 - minCenterFactor) * marginBlend;
-
-          // Stepped opacity levels matching diffusion fade
-          const step = edgeStrength > 0.72 ? 1.0 : edgeStrength > 0.42 ? 0.6 : 0.28;
-          const alpha = maxEdgeAlpha * step * colFactor;
-          if (alpha < 0.015) continue;
-
-          ctx.fillStyle = "rgba(" + textRGB + "," + alpha.toFixed(3) + ")";
-          ctx.fillText(GLYPH, x, y + 1);
-        }
-      }
-    }
-
-    initGrid();
-    window.addEventListener("resize", initGrid, { passive: true });
-    requestAnimationFrame(render);
   })();
 </script>
 </body>
